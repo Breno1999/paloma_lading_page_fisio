@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paloma Armond | Fisioterapia &amp; Movimento</title>
+  <meta
+    name="description"
+    content="Portfólio profissional e acadêmico de Paloma Armond, estudante de Fisioterapia com foco em reabilitação, terapias manuais, Pilates completo e movimento baseado em evidências científicas."
+  />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sand: '#F8F9F8',
+            sage: {
+              DEFAULT: '#4A7C6F',
+              light: '#EBF2F0',
+              dark: '#396257',
+            },
+            moss: '#1E352F',
+            terracotta: {
+              DEFAULT: '#C89B7B',
+              light: '#F7EFEA',
+            },
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 40px -10px rgba(30, 53, 47, 0.08)',
+            card: '0 4px 24px -4px rgba(30, 53, 47, 0.06)',
+            glow: '0 12px 32px -8px rgba(74, 124, 111, 0.22)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="selection:bg-sage/20 selection:text-moss">
+  <!-- Barra de Progresso de Rolagem -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ==================== 1. HEADER / NAVEGAÇÃO ==================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 navbar-glass transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo Minimalista -->
+        <a href="#hero" class="group flex items-center gap-2.5 focus:outline-none">
+          <span class="w-9 h-9 rounded-full bg-sage/10 border border-sage/25 flex items-center justify-center text-sage group-hover:bg-sage group-hover:text-white transition-colors duration-300">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22c4-4 6-8 6-12a6 6 0 1 0-12 0c0 4 2 8 6 12Z" />
+              <path d="M12 10v6" />
+              <path d="M9.5 12.5 12 10l2.5 2.5" />
+            </svg>
+          </span>
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-1.5 leading-tight">
+            <span class="font-display font-bold text-base sm:text-lg tracking-tight text-moss">Paloma Armond</span>
+            <span class="hidden sm:inline text-sage/50 font-light">|</span>
+            <span class="text-xs sm:text-sm font-medium text-sage">Fisioterapia &amp; Movimento</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-8" aria-label="Navegação principal">
+          <a href="#sobre" class="nav-link text-sm font-medium text-moss/80 hover:text-sage transition-colors">Sobre</a>
+          <a href="#especialidades" class="nav-link text-sm font-medium text-moss/80 hover:text-sage transition-colors">Especialidades</a>
+          <a href="#pilates" class="nav-link text-sm font-medium text-moss/80 hover:text-sage transition-colors">Pilates Completo</a>
+          <a href="#ciencia" class="nav-link text-sm font-medium text-moss/80 hover:text-sage transition-colors">Pesquisa &amp; Ciência</a>
+          <a href="#contato" class="nav-link text-sm font-medium text-moss/80 hover:text-sage transition-colors">Contato</a>
+        </nav>
+
+        <!-- CTA + Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <a
+            href="#contato"
+            class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-sage text-white text-sm font-semibold shadow-sm hover:bg-sage-dark hover:shadow-glow transition-all duration-300"
+          >
+            Entrar em Contato
+          </a>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="lg:hidden p-2.5 rounded-xl text-moss hover:bg-sage/10 transition-colors"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <svg id="icon-menu-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg id="icon-menu-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-moss/10 bg-sand/95 backdrop-blur-lg">
+      <nav class="px-6 py-5 flex flex-col gap-3" aria-label="Navegação mobile">
+        <a href="#sobre" class="mobile-nav-link py-2 text-base font-medium text-moss hover:text-sage transition-colors">Sobre</a>
+        <a href="#especialidades" class="mobile-nav-link py-2 text-base font-medium text-moss hover:text-sage transition-colors">Especialidades</a>
+        <a href="#pilates" class="mobile-nav-link py-2 text-base font-medium text-moss hover:text-sage transition-colors">Pilates Completo</a>
+        <a href="#ciencia" class="mobile-nav-link py-2 text-base font-medium text-moss hover:text-sage transition-colors">Pesquisa &amp; Ciência</a>
+        <a href="#contato" class="mobile-nav-link py-2 text-base font-medium text-moss hover:text-sage transition-colors">Contato</a>
+        <a
+          href="#contato"
+          class="mobile-nav-link mt-2 inline-flex justify-center items-center px-5 py-3 rounded-full bg-sage text-white text-sm font-semibold shadow-sm"
+        >
+          Entrar em Contato
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="hero" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+      <!-- Formas Orgânicas Fluidas & Parallax no Fundo -->
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div
+          data-parallax="0.12"
+          class="organic-blob-1 absolute -top-24 -right-20 w-[420px] h-[420px] sm:w-[560px] sm:h-[560px] bg-sage/[0.08] blur-2xl"
+        ></div>
+        <div
+          data-parallax="-0.08"
+          class="organic-blob-2 absolute top-1/2 -left-28 w-[340px] h-[340px] sm:w-[460px] sm:h-[460px] bg-terracotta/[0.11] blur-2xl"
+        ></div>
+        <!-- Subtle Fascial Flow SVG Lines -->
+        <svg
+          data-parallax="0.06"
+          class="absolute right-0 top-16 w-[650px] h-[650px] opacity-[0.22] text-sage hidden md:block"
+          viewBox="0 0 600 600"
+          fill="none"
+        >
+          <path d="M520 60C410 120 380 240 460 340C540 440 430 560 300 540" stroke="currentColor" stroke-width="1.2" stroke-dasharray="6 8" />
+          <path d="M560 120C430 180 410 310 490 400C550 470 460 580 350 570" stroke="#C89B7B" stroke-width="1" />
+        </svg>
+      </div>
+
+      <div class="relative max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <!-- Coluna Esquerda: Texto & CTAs -->
+          <div class="lg:col-span-7 space-y-7">
+            <div class="reveal inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-sage/20 shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+              <span class="text-[11px] sm:text-xs font-semibold tracking-[0.14em] uppercase text-sage">
+                Estudante de Fisioterapia • Terapias Manuais • Movimento
+              </span>
+            </div>
+
+            <h1 class="reveal reveal-delay-1 font-display font-bold text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.14] tracking-tight text-moss">
+              Cuidado integrativo entre a
+              <span class="text-sage relative inline-block">
+                ciência do movimento
+                <svg class="absolute -bottom-1.5 left-0 w-full h-2.5 text-terracotta/55" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M2 7C55 2 145 2 198 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none" />
+                </svg>
+              </span>
+              e o alívio da dor.
+            </h1>
+
+            <p class="reveal reveal-delay-2 text-base sm:text-lg text-moss/75 leading-relaxed max-w-2xl">
+              Olá, sou <strong class="font-semibold text-moss">Paloma Armond</strong>. Uno formação em terapias manuais, Pilates completo e pesquisa científica para promover saúde, funcionalidade e qualidade de vida.
+            </p>
+
+            <div class="reveal reveal-delay-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+              <a
+                href="#especialidades"
+                class="inline-flex justify-center items-center gap-2.5 px-7 py-3.5 rounded-full bg-sage text-white font-semibold text-sm sm:text-base shadow-sm hover:bg-sage-dark hover:shadow-glow transition-all duration-300"
+              >
+                Conhecer meu trabalho
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+
+              <a
+                href="#ciencia"
+                class="inline-flex justify-center items-center gap-2 px-7 py-3.5 rounded-full bg-white/70 border border-moss/20 text-moss font-semibold text-sm sm:text-base hover:border-sage hover:text-sage hover:bg-white transition-all duration-300"
+              >
+                Produção Científica
+              </a>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Moldura Orgânica + Selos Flutuantes -->
+          <div class="lg:col-span-5 relative flex justify-center items-center py-6">
+            <div class="reveal reveal-delay-2 relative w-full max-w-[380px] sm:max-w-[420px] aspect-[4/4.4]">
+              <!-- Anel Decorativo Sutil -->
+              <div class="organic-frame absolute -inset-3 border border-terracotta/40 pointer-events-none"></div>
+              <div class="organic-frame absolute -inset-6 border border-sage/20 pointer-events-none"></div>
+
+              <!-- Moldura Orgânica para Foto Profissional -->
+              <div class="organic-frame relative w-full h-full overflow-hidden bg-gradient-to-br from-sage-light via-white to-terracotta-light shadow-soft border-4 border-white">
+                <img
+                  src="assets/images/foto-profissional.jpeg"
+                  alt="Paloma Armond — Estudante de Fisioterapia"
+                  class="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
+                />
+              </div>
+
+              <!-- Selo Flutuante 1 -->
+              <div class="float-badge-1 absolute -top-2 -left-3 sm:-left-8 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-card border border-sage/15 flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-xl bg-sage-light text-sage flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14" />
+                    <circle cx="12" cy="7" r="2" />
+                  </svg>
+                </span>
+                <div>
+                  <p class="font-display font-semibold text-xs sm:text-sm text-moss leading-none">Pilates Solo &amp; Aparelhos</p>
+                  <p class="text-[11px] text-moss/60 mt-0.5">Formação completa</p>
+                </div>
+              </div>
+
+              <!-- Selo Flutuante 2 -->
+              <div class="float-badge-2 absolute top-1/2 -right-3 sm:-right-8 -translate-y-1/2 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-card border border-terracotta/25 flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-xl bg-terracotta-light text-terracotta flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11" />
+                  </svg>
+                </span>
+                <div>
+                  <p class="font-display font-semibold text-xs sm:text-sm text-moss leading-none">Terapias Manuais</p>
+                  <p class="text-[11px] text-moss/60 mt-0.5">Alívio &amp; recuperação</p>
+                </div>
+              </div>
+
+              <!-- Selo Flutuante 3 -->
+              <div class="float-badge-3 absolute -bottom-2 left-4 sm:left-8 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-card border border-sage/15 flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-xl bg-sage-light text-sage flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                  </svg>
+                </span>
+                <div>
+                  <p class="font-display font-semibold text-xs sm:text-sm text-moss leading-none">Base Científica</p>
+                  <p class="text-[11px] text-moss/60 mt-0.5">Revisões &amp; evidências</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SEÇÃO "SOBRE MIM" ==================== -->
+    <section id="sobre" class="reveal-section py-20 lg:py-28 bg-white border-y border-moss/5">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-start">
+          <!-- Título & Destaque -->
+          <div class="lg:col-span-5 reveal-left">
+            <span class="text-xs font-semibold uppercase tracking-[0.16em] text-terracotta">Sobre Mim</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-moss mt-3 leading-tight">
+              Olhar integral para restaurar função, autonomia e bem-estar.
+            </h2>
+            <div class="w-16 h-1 bg-sage rounded-full mt-6"></div>
+          </div>
+
+          <!-- Narrativa & Pilares -->
+          <div class="lg:col-span-7 space-y-6">
+            <p class="reveal reveal-delay-1 text-base sm:text-lg text-moss/80 leading-relaxed">
+              Como estudante de Fisioterapia em constante aprimoramento técnico e acadêmico, acredito que o cuidado em saúde vai além de silenciar um desconforto momentâneo. Meu propósito é compreender cada pessoa de forma singular e humanizada.
+            </p>
+            <p class="reveal reveal-delay-2 text-base sm:text-lg text-moss/80 leading-relaxed">
+              Ao invés de tratar apenas o sintoma isolado, busco restaurar a biomecânica, a mobilidade articular e o equilíbrio global do corpo — unindo técnicas manuais complementares, exercícios direcionados pelo método Pilates e o rigor da prática baseada em evidências científicas.
+            </p>
+
+            <!-- 3 Mini Pilares -->
+            <div class="reveal reveal-delay-3 grid sm:grid-cols-3 gap-4 pt-4">
+              <div class="p-5 rounded-2xl bg-sand border border-moss/5">
+                <p class="font-display font-bold text-sage text-sm">Visão Humanizada</p>
+                <p class="text-xs text-moss/70 mt-1.5 leading-relaxed">Escuta ativa e atendimento centrado nas necessidades reais do paciente.</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-sand border border-moss/5">
+                <p class="font-display font-bold text-sage text-sm">Reequilíbrio Corporal</p>
+                <p class="text-xs text-moss/70 mt-1.5 leading-relaxed">Integração entre liberação tecidual, postura e movimento funcional.</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-sand border border-moss/5">
+                <p class="font-display font-bold text-sage text-sm">Rigor Científico</p>
+                <p class="text-xs text-moss/70 mt-1.5 leading-relaxed">Condutas fundamentadas na leitura crítica de estudos clínicos atuais.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. TERAPIAS MANUAIS & ALÍVIO DE DORES ==================== -->
+    <section id="especialidades" class="reveal-section py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl mb-14 reveal">
+          <span class="text-xs font-semibold uppercase tracking-[0.16em] text-terracotta">Especialidades</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-moss mt-3 leading-tight">
+            Terapias Manuais &amp; Alívio de Dores
+          </h2>
+          <p class="text-moss/75 mt-4 text-base sm:text-lg leading-relaxed">
+            Recursos terapêuticos complementares aplicados com precisão para reduzir tensões musculares, otimizar a circulação tecidual e preparar o corpo para o movimento saudável.
+          </p>
+        </div>
+
+        <!-- Grid de 3 Cards Interativos -->
+        <div class="grid md:grid-cols-3 gap-7">
+          <!-- Card 1: Liberação Miofascial -->
+          <article class="reveal reveal-delay-1 therapy-card bg-white rounded-3xl p-8 border border-moss/8 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="therapy-icon-wrap w-14 h-14 rounded-2xl bg-sage-light text-sage flex items-center justify-center mb-6">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 12c2.5-3 5.5-3 8 0s5.5 3 8 0" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 7c2.5-3 5.5-3 8 0s5.5 3 8 0" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 17c2.5-3 5.5-3 8 0s5.5 3 8 0" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-xl text-moss mb-3">Liberação Miofascial</h3>
+              <p class="text-sm sm:text-base text-moss/75 leading-relaxed">
+                Abordagem direcionada à mobilidade da fáscia, desativação de pontos-gatilho, redução de aderências musculares e ganho progressivo de amplitude de movimento.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-moss/8 flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full bg-sand text-xs font-medium text-sage">Mobilidade fascial</span>
+              <span class="px-3 py-1 rounded-full bg-sand text-xs font-medium text-sage">Pontos-gatilho</span>
+            </div>
+          </article>
+
+          <!-- Card 2: Ventosaterapia -->
+          <article class="reveal reveal-delay-2 therapy-card bg-white rounded-3xl p-8 border border-moss/8 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="therapy-icon-wrap w-14 h-14 rounded-2xl bg-sage-light text-sage flex items-center justify-center mb-6">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 15a5 5 0 0 1 10 0v2H7v-2Z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 10a3 3 0 0 1 6 0" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 20h14" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-xl text-moss mb-3">Ventosaterapia</h3>
+              <p class="text-sm sm:text-base text-moss/75 leading-relaxed">
+                Aplicação terapêutica por pressão negativa (sucção) para promover descompressão tecidual, estímulo da circulação sanguínea local e aceleração da recuperação muscular.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-moss/8 flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full bg-sand text-xs font-medium text-sage">Descompressão</span>
+              <span class="px-3 py-1 rounded-full bg-sand text-xs font-medium text-sage">Circulação local</span>
+            </div>
+          </article>
+
+          <!-- Card 3: Técnicas de Seitai (Martelos) -->
+          <article class="reveal reveal-delay-3 therapy-card bg-white rounded-3xl p-8 border border-moss/8 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="therapy-icon-wrap w-14 h-14 rounded-2xl bg-sage-light text-sage flex items-center justify-center mb-6">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14.5 4.5l5 5-3.5 3.5-5-5 3.5-3.5Z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12.5 10.5L5 18" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.5 19.5l3-3" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-xl text-moss mb-3">Técnicas de Seitai (Martelos)</h3>
+              <p class="text-sm sm:text-base text-moss/75 leading-relaxed">
+                Terapia manual japonesa com percussão suave e precisa utilizando martelos revestidos para alívio de dores, relaxamento profundo e reequilíbrio postural sem impacto brusco.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-moss/8 flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full bg-sand text-xs font-medium text-sage">Percussão suave</span>
+              <span class="px-3 py-1 rounded-full bg-sand text-xs font-medium text-sage">Alinhamento postural</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. SEÇÃO INTERATIVA "PILATES COMPLETO" ==================== -->
+    <section id="pilates" class="reveal-section py-20 lg:py-28 bg-white border-y border-moss/5">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+          <div class="max-w-2xl">
+            <span class="text-xs font-semibold uppercase tracking-[0.16em] text-terracotta">Método Integral</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-moss mt-3 leading-tight">
+              Pilates Completo: do Solo aos Aparelhos
+            </h2>
+            <p class="text-moss/75 mt-4 text-base sm:text-lg leading-relaxed">
+              Formação integral no método Pilates, permitindo atuar com segurança tanto na reabilitação clínica individualizada quanto no condicionamento físico inteligente.
+            </p>
+          </div>
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sand border border-sage/20 text-xs font-semibold text-sage self-start lg:self-auto">
+            <span class="w-2 h-2 rounded-full bg-sage"></span>
+            6 Modalidades Dominadas
+          </div>
+        </div>
+
+        <!-- Tabs Interativas -->
+        <div class="reveal-scale reveal-delay-1">
+          <!-- Lista de Abas -->
+          <div
+            role="tablist"
+            aria-label="Modalidades do Pilates Completo"
+            class="flex flex-wrap gap-2.5 sm:gap-3 mb-8"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-pilates-tab="mat"
+              class="pilates-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-sage text-white shadow-sm"
+            >
+              Mat Pilates (Solo)
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-pilates-tab="bola"
+              class="pilates-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-sand text-moss/80 hover:bg-sage-light hover:text-sage border border-moss/8"
+            >
+              Bola Suíça
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-pilates-tab="reformer"
+              class="pilates-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-sand text-moss/80 hover:bg-sage-light hover:text-sage border border-moss/8"
+            >
+              Reformer
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-pilates-tab="cadillac"
+              class="pilates-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-sand text-moss/80 hover:bg-sage-light hover:text-sage border border-moss/8"
+            >
+              Cadillac (Trapézio)
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-pilates-tab="chair"
+              class="pilates-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-sand text-moss/80 hover:bg-sage-light hover:text-sage border border-moss/8"
+            >
+              Chair (Cadeira)
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-pilates-tab="barrel"
+              class="pilates-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 bg-sand text-moss/80 hover:bg-sage-light hover:text-sage border border-moss/8"
+            >
+              Ladder Barrel
+            </button>
+          </div>
+
+          <!-- Painel de Conteúdo Dinâmico -->
+          <div
+            id="pilates-panel"
+            role="tabpanel"
+            class="bg-sand rounded-3xl p-7 sm:p-10 lg:p-12 border border-moss/8 shadow-card"
+          >
+            <!-- Conteúdo preenchido dinamicamente via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. SEÇÃO "CIÊNCIA & PESQUISA ACADÊMICA" ==================== -->
+    <section id="ciencia" class="reveal-section py-20 lg:py-28 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-start">
+          <!-- Bloco Editorial / Mensagem-chave -->
+          <div class="lg:col-span-5 reveal-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-terracotta-light border border-terracotta/30 text-xs font-semibold tracking-wider uppercase text-moss mb-4">
+              Ciência &amp; Pesquisa Acadêmica
+            </div>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-moss leading-tight">
+              Prática Baseada em Evidências
+            </h2>
+            <p class="text-moss/80 mt-5 text-base sm:text-lg leading-relaxed">
+              A leitura crítica e a elaboração de revisões bibliográficas de artigos científicos são pilares da minha formação. Cada técnica escolhida em atendimento parte de critérios de segurança, eficácia clínica e respaldo na literatura atual.
+            </p>
+
+            <div class="mt-8 p-6 rounded-2xl bg-white border-l-4 border-sage shadow-card">
+              <p class="text-sm text-moss/80 italic leading-relaxed">
+                “Integrar a experiência clínica, as preferências do paciente e a melhor evidência científica disponível transforma o movimento em um cuidado mais seguro e resolutivo.”
+              </p>
+              <p class="text-xs font-semibold text-sage mt-3 uppercase tracking-wider">
+                Paloma Armond • Produção &amp; Revisão Científica
+              </p>
+            </div>
+          </div>
+
+          <!-- Lista Editorial Preparada para Futuras Revisões e Apresentações -->
+          <div class="lg:col-span-7 reveal-right reveal-delay-1">
+            <div class="bg-white rounded-3xl p-7 sm:p-9 border border-moss/8 shadow-card">
+              <div class="flex items-center justify-between gap-4 pb-5 border-b border-moss/10">
+                <div>
+                  <h3 class="font-display font-bold text-lg sm:text-xl text-moss">
+                    Revisões Bibliográficas &amp; Apresentações
+                  </h3>
+                  <p class="text-xs sm:text-sm text-moss/60 mt-0.5">
+                    Acervo acadêmico em construção contínua
+                  </p>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-sage-light text-sage text-xs font-semibold shrink-0">
+                  Acadêmico
+                </span>
+              </div>
+
+              <div class="divide-y divide-moss/8 mt-2">
+                <!-- Item 1 -->
+                <article class="py-5 group">
+                  <div class="flex items-start justify-between gap-4">
+                    <div>
+                      <span class="text-[11px] font-semibold uppercase tracking-wider text-terracotta">
+                        Revisão Bibliográfica • Reabilitação &amp; Fáscia
+                      </span>
+                      <h4 class="font-display font-semibold text-base sm:text-lg text-moss mt-1 group-hover:text-sage transition-colors">
+                        Efeitos da Liberação Miofascial na Dor Musculoesquelética e Amplitude de Movimento
+                      </h4>
+                      <p class="text-sm text-moss/65 mt-1.5 leading-relaxed">
+                        Espaço reservado para resumo, referência dos achados principais ou link do trabalho apresentado.
+                      </p>
+                    </div>
+                    <span class="text-xs font-medium text-moss/45 shrink-0 pt-1">2026</span>
+                  </div>
+                </article>
+
+                <!-- Item 2 -->
+                <article class="py-5 group">
+                  <div class="flex items-start justify-between gap-4">
+                    <div>
+                      <span class="text-[11px] font-semibold uppercase tracking-wider text-terracotta">
+                        Estudo &amp; Apresentação • Método Pilates
+                      </span>
+                      <h4 class="font-display font-semibold text-base sm:text-lg text-moss mt-1 group-hover:text-sage transition-colors">
+                        O Método Pilates Baseado em Evidências na Estabilização Lombo-Pélvica e Dor Lombar
+                      </h4>
+                      <p class="text-sm text-moss/65 mt-1.5 leading-relaxed">
+                        Espaço reservado para futuros títulos de revisões, resumos expandidos ou seminários acadêmicos.
+                      </p>
+                    </div>
+                    <span class="text-xs font-medium text-moss/45 shrink-0 pt-1">Em breve</span>
+                  </div>
+                </article>
+
+                <!-- Item 3 -->
+                <article class="pt-5 pb-1 group">
+                  <div class="flex items-start justify-between gap-4">
+                    <div>
+                      <span class="text-[11px] font-semibold uppercase tracking-wider text-terracotta">
+                        Pesquisa Complementar • Terapias Manuais
+                      </span>
+                      <h4 class="font-display font-semibold text-base sm:text-lg text-moss mt-1 group-hover:text-sage transition-colors">
+                        Ventosaterapia e Recuperação Tecidual: Análise Crítica da Literatura Recente
+                      </h4>
+                      <p class="text-sm text-moss/65 mt-1.5 leading-relaxed">
+                        Espaço preparado para anexar certificados, pôsteres científicos ou links de publicação.
+                      </p>
+                    </div>
+                    <span class="text-xs font-medium text-moss/45 shrink-0 pt-1">Em breve</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. CONTATO & RODAPÉ ==================== -->
+    <section id="contato" class="reveal-section py-20 lg:py-24 bg-moss text-white relative overflow-hidden">
+      <!-- Subtle Background Glow -->
+      <div class="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-sage/20 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -bottom-24 left-0 w-80 h-80 rounded-full bg-terracotta/15 blur-3xl" aria-hidden="true"></div>
+
+      <div class="relative max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 items-center pb-14 border-b border-white/10">
+          <div class="lg:col-span-7 reveal-left">
+            <span class="text-xs font-semibold uppercase tracking-[0.16em] text-terracotta">Conexões &amp; Contato</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl mt-3 leading-tight">
+              Vamos conversar sobre movimento, estágios ou parcerias acadêmicas?
+            </h2>
+            <p class="text-white/75 mt-4 text-base sm:text-lg leading-relaxed max-w-xl">
+              Estou aberta a oportunidades de estágio, troca de conhecimentos científicos, projetos em saúde integrativa e dúvidas sobre as técnicas apresentadas.
+            </p>
+          </div>
+
+          <!-- Cards de Links Sociais / Contato -->
+          <div class="lg:col-span-5 grid sm:grid-cols-2 gap-3.5 reveal-right reveal-delay-1">
+            <!-- Instagram -->
+            <a
+              href="#"
+              aria-label="Instagram profissional de Paloma Armond"
+              class="group flex items-center gap-3.5 p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-terracotta/60 transition-all duration-300"
+            >
+              <span class="w-10 h-10 rounded-xl bg-sage/30 text-white flex items-center justify-center group-hover:bg-sage transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+              </span>
+              <div>
+                <p class="font-display font-semibold text-sm">Instagram</p>
+                <p class="text-xs text-white/60">Perfil profissional</p>
+              </div>
+            </a>
+
+            <!-- LinkedIn -->
+            <a
+              href="#"
+              aria-label="LinkedIn de Paloma Armond"
+              class="group flex items-center gap-3.5 p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-terracotta/60 transition-all duration-300"
+            >
+              <span class="w-10 h-10 rounded-xl bg-sage/30 text-white flex items-center justify-center group-hover:bg-sage transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect x="2" y="9" width="4" height="12" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+              </span>
+              <div>
+                <p class="font-display font-semibold text-sm">LinkedIn</p>
+                <p class="text-xs text-white/60">Trajetória &amp; rede</p>
+              </div>
+            </a>
+
+            <!-- Lattes / ORCID -->
+            <a
+              href="#"
+              aria-label="Currículo Lattes ou ORCID de Paloma Armond"
+              class="group flex items-center gap-3.5 p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-terracotta/60 transition-all duration-300"
+            >
+              <span class="w-10 h-10 rounded-xl bg-sage/30 text-white flex items-center justify-center group-hover:bg-sage transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 20.055a12.083 12.083 0 01-6.16-9.477L12 14z" />
+                </svg>
+              </span>
+              <div>
+                <p class="font-display font-semibold text-sm">Lattes / ORCID</p>
+                <p class="text-xs text-white/60">Currículo acadêmico</p>
+              </div>
+            </a>
+
+            <!-- WhatsApp / E-mail -->
+            <a
+              href="mailto:contato@palomaarmond.com"
+              aria-label="Enviar e-mail ou mensagem via WhatsApp para Paloma Armond"
+              class="group flex items-center gap-3.5 p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-terracotta/60 transition-all duration-300"
+            >
+              <span class="w-10 h-10 rounded-xl bg-terracotta/30 text-white flex items-center justify-center group-hover:bg-terracotta transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </span>
+              <div>
+                <p class="font-display font-semibold text-sm">WhatsApp / E-mail</p>
+                <p class="text-xs text-white/60">Contato direto</p>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Rodapé Minimalista -->
+        <footer class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-white/60">
+          <p>© 2026 Paloma Armond — Estudante de Fisioterapia</p>
+          <p class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+            Reabilitação • Terapias Manuais • Pilates Completo
+          </p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== BOTÃO FLUTUANTE WHATSAPP ==================== -->
+  <!-- Atualize o número 5500000000000 para o WhatsApp real (DDI + DDD + Número) -->
+  <a
+    href="https://wa.me/5500000000000?text=Ol%C3%A1%20Paloma%2C%20vim%20pelo%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar!"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Entrar em contato pelo WhatsApp"
+    class="group fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-50 flex items-center gap-3 p-3.5 sm:px-5 sm:py-3.5 rounded-full bg-sage text-white shadow-glow border border-white/25 hover:bg-sage-dark hover:-translate-y-1 transition-all duration-300"
+  >
+    <span class="relative flex items-center justify-center w-6 h-6 shrink-0">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white/30 opacity-75"></span>
+      <svg class="relative w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.313-4.984-4.359-5.141-4.563-.141-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406.016.578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.281.5-.141.172-.297.375-.422.5-.141.141-.297.297-.125.594.172.297.766 1.266 1.641 2.047 1.125 1 2.078 1.313 2.375 1.469.297.141.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.141.281.094 1.766.828 2.063.984.297.156.5.219.578.344.078.125.078.734-.172 1.438z" />
+      </svg>
+    </span>
+    <span class="hidden sm:inline-block font-display font-semibold text-sm tracking-tight pr-0.5">
+      Falar no WhatsApp
+    </span>
+  </a>
+
+  <!-- ==================== JAVASCRIPT INTERATIVO ==================== -->
+  <script src="js/main.js" defer></script>
+</body>
+</html>

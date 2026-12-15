@@ -1,0 +1,207 @@
+:root {
+  --bg-sand: #F8F9F8;
+  --surface-white: #FFFFFF;
+  --primary-sage: #4A7C6F;
+  --text-moss: #1E352F;
+  --accent-terracotta: #C89B7B;
+}
+
+body {
+  background-color: var(--bg-sand);
+  color: var(--text-moss);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Scroll Progress Bar */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #4A7C6F 0%, #C89B7B 100%);
+  z-index: 60;
+  transition: width 0.1s ease-out;
+  pointer-events: none;
+}
+
+/* Scroll Reveal Animations */
+.reveal,
+.reveal-section,
+.reveal-left,
+.reveal-right,
+.reveal-scale {
+  opacity: 0;
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal {
+  transform: translateY(32px);
+}
+
+.reveal-section {
+  transform: translateY(44px) scale(0.985);
+}
+
+.reveal-left {
+  transform: translateX(-32px);
+}
+
+.reveal-right {
+  transform: translateX(32px);
+}
+
+.reveal-scale {
+  transform: scale(0.94) translateY(20px);
+}
+
+.reveal.is-visible,
+.reveal-section.is-visible,
+.reveal-left.is-visible,
+.reveal-right.is-visible,
+.reveal-scale.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.reveal-delay-1 { transition-delay: 100ms; }
+.reveal-delay-2 { transition-delay: 200ms; }
+.reveal-delay-3 { transition-delay: 300ms; }
+.reveal-delay-4 { transition-delay: 400ms; }
+
+/* Organic Fluid Shapes Animation */
+@keyframes morphFloat {
+  0%, 100% {
+    border-radius: 58% 42% 62% 38% / 44% 56% 44% 56%;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  33% {
+    border-radius: 44% 56% 48% 52% / 58% 42% 58% 42%;
+    transform: translate(12px, -16px) rotate(3deg) scale(1.03);
+  }
+  66% {
+    border-radius: 64% 36% 42% 58% / 40% 60% 46% 54%;
+    transform: translate(-10px, 12px) rotate(-2deg) scale(0.98);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes floatSlowAlt {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(8px); }
+}
+
+.organic-blob-1 {
+  animation: morphFloat 16s ease-in-out infinite;
+}
+
+.organic-blob-2 {
+  animation: morphFloat 20s ease-in-out infinite reverse;
+}
+
+.float-badge-1 {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.float-badge-2 {
+  animation: floatSlowAlt 6.5s ease-in-out infinite;
+}
+
+.float-badge-3 {
+  animation: floatSlow 7s ease-in-out infinite 0.8s;
+}
+
+/* Organic Photo Frame */
+.organic-frame {
+  border-radius: 54% 46% 49% 51% / 44% 48% 52% 56%;
+  transition: border-radius 0.8s ease;
+}
+
+.organic-frame:hover {
+  border-radius: 48% 52% 55% 45% / 50% 44% 56% 50%;
+}
+
+/* Glassmorphism Navbar */
+.navbar-glass {
+  background: rgba(248, 249, 248, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(30, 53, 47, 0.06);
+}
+
+/* Specialty Card Micro-interactions */
+.therapy-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease;
+}
+
+.therapy-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(74, 124, 111, 0.55);
+  box-shadow: 0 16px 36px -10px rgba(74, 124, 111, 0.18);
+}
+
+.therapy-card .therapy-icon-wrap {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.35s ease,
+              color 0.35s ease;
+}
+
+.therapy-card:hover .therapy-icon-wrap {
+  transform: scale(1.08) rotate(-3deg);
+  background-color: #4A7C6F;
+  color: #FFFFFF;
+}
+
+/* Tab Transition */
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tab-panel-animate {
+  animation: panelFadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-section,
+  .reveal-left,
+  .reveal-right,
+  .reveal-scale {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .organic-blob-1,
+  .organic-blob-2,
+  .float-badge-1,
+  .float-badge-2,
+  .float-badge-3 {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
